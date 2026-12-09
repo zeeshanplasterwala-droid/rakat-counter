@@ -14,7 +14,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import android.content.res.Configuration
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
 
@@ -37,6 +41,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         settings = Settings(this)
+        fitContentInsideSystemBars()
 
         customRow = findViewById(R.id.customRow)
         tvCustom = findViewById(R.id.tvCustom)
@@ -51,6 +56,23 @@ class MainActivity : AppCompatActivity() {
         cbVibrate.setOnCheckedChangeListener { _, checked -> settings.vibrateOnRakat = checked }
 
         findViewById<Button>(R.id.btnStart).setOnClickListener { onStartClicked() }
+    }
+
+    /** Android 15+ draws apps edge-to-edge: keep the content clear of the status bar,
+     *  navigation bar and camera cut-out so nothing (e.g. Fajr) is hidden. */
+    private fun fitContentInsideSystemBars() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !isNight
+        val root = findViewById<View>(R.id.mainRoot)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
     }
 
     private fun setupPrayers() {
