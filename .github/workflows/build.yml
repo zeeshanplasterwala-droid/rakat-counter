@@ -7,6 +7,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -26,3 +28,15 @@ jobs:
         with:
           name: RakatCounter-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Publish APK to the "apk" branch (direct download link)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir out
+          cp app/build/outputs/apk/debug/app-debug.apk out/RakatCounter.apk
+          cd out
+          git init -q
+          git checkout -q -b apk
+          git add RakatCounter.apk
+          git -c user.name=github-actions -c user.email=actions@users.noreply.github.com commit -qm "APK from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" apk
