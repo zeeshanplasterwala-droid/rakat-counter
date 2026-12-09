@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rakat Counter</string>
+
+    <!-- Setup screen -->
+    <string name="label_prayer">Prayer</string>
+    <string name="prayer_line">%1$s — %2$d rakats</string>
+    <string name="custom_sunnah">Custom (sunnah / nafl / taraweeh)</string>
+    <string name="custom">Custom</string>
+    <string name="minus">−</string>
+    <string name="plus">+</string>
+    <string name="rakats">rakats</string>
+    <string name="label_detection">Detection</string>
+    <string name="mode_both">Front camera + proximity sensor (recommended)</string>
+    <string name="mode_camera">Front camera only</string>
+    <string name="mode_proximity">Proximity sensor only (best in the dark)</string>
+    <string name="brightness_label">Screen brightness while praying: %d%%</string>
+    <string name="sensitivity_label">Camera sensitivity: %d</string>
+    <string name="vibrate">Short vibration after each rakat</string>
+    <string name="start">Start prayer</string>
+    <string name="camera_denied">Camera not allowed – switching to the proximity sensor.</string>
+    <string name="how_to">How to use\n1. Pick the prayer and tap Start. You have 5 seconds to put the phone down.\n2. Lay the phone flat, screen up, on your prayer mat just in front of where your forehead goes, with the bottom of the phone towards you so you can read it while standing.\n3. In each sujood your face comes over the top of the phone (front camera + proximity sensor). Two sujood = one rakat.\n4. The small dot in the top corner lights up whenever the phone \"sees\" you – check it once before you start.\n5. Tap the screen (not during sujood) to correct the count or finish. Don\'t press the power button – that pauses counting.\n6. In a dark room the camera can\'t see much; the proximity sensor still works.</string>
+
+    <!-- Prayer screen -->
+    <string name="prayer_header">%1$s · %2$d rakats</string>
+    <string name="get_ready">Put the phone down… %d</string>
+    <string name="of_total">of %d</string>
+    <string name="check_mark">✓</string>
+    <string name="all_done">%1$d of %2$d complete</string>
+    <string name="final_tashahhud">Final tashahhud &amp; salam</string>
+    <string name="sahw">Sujood as-sahw: %d</string>
+    <string name="middle_tashahhud">Tashahhud, then rise</string>
+    <string name="done_so_far">%d done</string>
+    <string name="rakat_line">Rakat %1$s   %2$s</string>
+    <string name="undo_sajdah">− Sajdah</string>
+    <string name="add_sajdah">+ Sajdah</string>
+    <string name="finish">Finish</string>
+    <string name="cam_starting">Camera starting…</string>
+    <string name="cam_ok">Camera ✓</string>
+    <string name="cam_dark">Camera: room too dark</string>
+    <string name="cam_unavailable">Camera unavailable</string>
+    <string name="prox_ok">Proximity ✓</string>
+    <string name="prox_missing">No proximity sensor</string>
+    <string name="no_sensor">No sensor active – tap to count manually</string>
+</resources>
