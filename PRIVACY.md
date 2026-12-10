@@ -1,6 +1,6 @@
 # Privacy Policy – Rakat Counter
 
-**Effective date:** 10 December 2026
+**Effective date:** 10 December 2026 (updated for version 1.1)
 **Developer:** Zeeshan Plasterwala
 
 Rakat Counter helps you keep count of rakats during salah. This policy explains what the app does with information on your phone.
@@ -14,8 +14,11 @@ When you start a prayer with camera detection turned on, the app uses the front 
 ## Proximity sensor
 The proximity sensor is read only while the prayer screen is open, to detect sujood. Readings are not stored.
 
-## Settings stored on your phone
-The app saves your choices (selected prayer, custom rakat count, detection mode, screen brightness, camera sensitivity and vibration) on your phone. If Android backup is turned on, Android may include these settings in your device backup to your own Google account. The developer has no access to them.
+## Prayer tracker and settings stored on your phone
+The prayer tracker saves, for each day, whether you marked each of the five prayers as prayed or missed. The app also saves your choices (selected prayer, custom rakat count, detection mode, screen brightness, camera sensitivity, vibration and reminder time). All of this stays on your phone. If Android backup is turned on, Android may include it in your device backup to your own Google account. The developer has no access to it.
+
+## Notifications
+If you turn on the nightly reminder, the app shows one notification a day listing prayers you have not marked. It is created on your phone; nothing is sent to any server.
 
 ## No accounts, ads or analytics
 The app has no sign-in, advertising, analytics or crash-reporting services.

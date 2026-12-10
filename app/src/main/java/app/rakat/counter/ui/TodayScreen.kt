@@ -117,11 +117,19 @@ private fun prompt(r: DayRecord): String {
     }
 }
 
-private fun relativeLabel(date: LocalDate, today: LocalDate): String = when (date) {
-    today -> "Today"
-    today.minusDays(1) -> "Yesterday"
-    else -> date.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH))
+private fun relativeLabel(date: LocalDate, today: LocalDate): String {
+    val weekday = date.format(DateTimeFormatter.ofPattern("EEEE", Locale.ENGLISH))
+    return when (date) {
+        today -> "Today · $weekday"
+        today.minusDays(1) -> "Yesterday · $weekday"
+        else -> weekday
+    }
 }
+
+private fun bigDate(date: LocalDate, today: LocalDate): String =
+    date.format(
+        DateTimeFormatter.ofPattern(if (date.year == today.year) "d MMMM" else "d MMM yyyy", Locale.ENGLISH)
+    )
 
 @Composable
 private fun DayHeader(
@@ -150,9 +158,9 @@ private fun DayHeader(
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.ENGLISH)),
+                        bigDate(date, today),
                         color = Color.White,
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MaterialTheme.typography.headlineMedium,
                         fontFamily = FontFamily.Serif,
                     )
                     val hijri = hijriText(date)
