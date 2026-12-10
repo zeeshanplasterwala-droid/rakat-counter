@@ -1,12 +1,12 @@
-# Privacy Policy – Rakat Counter
+# Privacy Policy – Salah Tracker & Rakat Counter
 
 **Effective date:** 10 December 2026 (updated for version 1.1)
 **Developer:** Zeeshan Plasterwala
 
-Rakat Counter helps you keep count of rakats during salah. This policy explains what the app does with information on your phone.
+Salah Tracker & Rakat Counter ("the app") helps you keep count of rakats during salah and track your five daily prayers. This policy explains what the app does with information on your phone.
 
 ## Summary
-Rakat Counter does **not** collect, store, share or sell any personal data. The app has **no internet permission**, so it cannot send anything off your phone.
+The app does **not** collect, store, share or sell any personal data. The app has **no internet permission**, so it cannot send anything off your phone.
 
 ## Camera
 When you start a prayer with camera detection turned on, the app uses the front camera to notice when your head comes over the phone during sujood. It only measures how bright each low-resolution frame is. Frames are processed in the phone's memory and thrown away straight away. No photos or video are saved, shown, or sent anywhere. The camera is used only while the prayer screen is open.
