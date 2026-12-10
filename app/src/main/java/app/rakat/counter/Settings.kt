@@ -49,5 +49,17 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("vibrate", false)
         set(v) = prefs.edit().putBoolean("vibrate", v).apply()
 
+    var reminderOn: Boolean
+        get() = prefs.getBoolean("reminder_on", false)
+        set(v) = prefs.edit().putBoolean("reminder_on", v).apply()
+
+    var reminderHour: Int
+        get() = prefs.getInt("reminder_hour", 22)
+        set(v) = prefs.edit().putInt("reminder_hour", v).apply()
+
+    var reminderMinute: Int
+        get() = prefs.getInt("reminder_minute", 0)
+        set(v) = prefs.edit().putInt("reminder_minute", v).apply()
+
     fun rakatsFor(p: Prayer): Int = if (p == Prayer.CUSTOM) customRakats else p.rakats
 }

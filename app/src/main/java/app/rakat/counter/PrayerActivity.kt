@@ -35,6 +35,8 @@ class PrayerActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_NAME = "name"
         const val EXTRA_RAKATS = "rakats"
+        /** Index of the fard prayer (Fajr..Isha) to mark as prayed when finished, or -1. */
+        const val EXTRA_FARD = "fard"
         private const val TICK_MS = 100L
         private const val GET_READY_MS = 5000L
         private const val TOUCH_LOCK_MS = 1500L
@@ -49,6 +51,7 @@ class PrayerActivity : AppCompatActivity() {
     private var proximity: ProximitySource? = null
     private var camera: CameraDarknessSource? = null
     private var prayerName = ""
+    private var fardIndex = -1
 
     private val handler = Handler(Looper.getMainLooper())
     private var openedAt = 0L
@@ -79,6 +82,7 @@ class PrayerActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         settings = Settings(this)
         prayerName = intent.getStringExtra(EXTRA_NAME) ?: ""
+        fardIndex = intent.getIntExtra(EXTRA_FARD, -1)
         counter = RakatCounter(intent.getIntExtra(EXTRA_RAKATS, 2).coerceAtLeast(1))
         detector = SujoodDetector(onSujood = ::onSujood)
 
@@ -200,6 +204,9 @@ class PrayerActivity : AppCompatActivity() {
 
     private fun onSujood() {
         val event = counter.addSujood()
+        if (event == RakatCounter.Event.PRAYER_COMPLETED && fardIndex in Fard.entries.indices) {
+            TrackerStore(this).set(java.time.LocalDate.now(), Fard.entries[fardIndex], Mark.PRAYED)
+        }
         if (settings.vibrateOnRakat) {
             when (event) {
                 RakatCounter.Event.RAKAT_COMPLETED -> vibrate(60)
