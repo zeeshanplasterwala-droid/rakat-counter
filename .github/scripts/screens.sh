@@ -4,7 +4,8 @@ set -u
 PKG=io.github.zeeshanplasterwala.rakatcounter
 OUT=shots
 mkdir -p "$OUT"
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/releaseCheck/app-releaseCheck.apk
+adb shell pm grant $PKG android.permission.CAMERA
 
 # Sample data: last 45 days, today 2 prayed
 python3 - <<'PY'
@@ -60,6 +61,8 @@ tap_text Calendar; shot 3-calendar
 swipe_up; shot 4-calendar-day
 swipe_up; swipe_up; shot 5-progress
 tap_text Counter; shot 6-counter
+tap_text "Start prayer"; sleep 7; shot 9-prayer-screen
+adb shell input keyevent KEYCODE_BACK; sleep 2
 
 adb shell cmd uimode night yes
 sleep 2
