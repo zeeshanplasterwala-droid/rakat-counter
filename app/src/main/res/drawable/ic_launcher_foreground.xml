@@ -1,14 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Crescent with a small star, centred in the 108dp adaptive-icon safe zone -->
+<!-- Mosque arch (mihrab) with a gold tick, centred in the 108dp adaptive-icon safe zone -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="@color/icon_fg"
-        android:pathData="M62,31 A24,24 0 1,0 62,77 A19,19 0 1,1 62,31 Z" />
+        android:fillColor="#F2E6C2"
+        android:fillType="evenOdd"
+        android:pathData="M33,80 V50 Q33,34 54,23 Q75,34 75,50 V80 Z M40,80 V52 Q40,39.5 54,31 Q68,39.5 68,52 V80 Z" />
     <path
-        android:fillColor="@color/icon_fg"
-        android:pathData="M68,47 L69.8,51.4 L74.5,51.6 L70.8,54.5 L72.1,59 L68,56.4 L63.9,59 L65.2,54.5 L61.5,51.6 L66.2,51.4 Z" />
+        android:fillColor="#F2E6C2"
+        android:pathData="M29.5,80 H78.5 A2.5,2.5 0 0,1 78.5,85 H29.5 A2.5,2.5 0 0,1 29.5,80 Z" />
+    <path
+        android:pathData="M45.5,58 L51.5,64.5 L63,50.5"
+        android:strokeColor="#D9AE52"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>
